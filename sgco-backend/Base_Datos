@@ -1,0 +1,85 @@
+
+
+--SGCO BD
+
+CREATE TABLE aplicacion (
+    id_aplicacion        BIGSERIAL PRIMARY KEY,
+    nombre               VARCHAR(100) NOT NULL UNIQUE,
+    descripcion          VARCHAR(500),
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ
+);
+
+CREATE TABLE flujo (
+    id_flujo             BIGSERIAL PRIMARY KEY,
+    id_aplicacion        BIGINT       NOT NULL REFERENCES aplicacion,
+    nombre               VARCHAR(150) NOT NULL,
+    descripcion          VARCHAR(500),
+    orden                INTEGER      NOT NULL CHECK (orden > 0),
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ
+);
+
+
+CREATE TABLE paso (
+    id_paso              BIGSERIAL PRIMARY KEY,
+    id_flujo             BIGINT       NOT NULL REFERENCES flujo,
+    id_padre             BIGINT,      -- NULL = paso general
+    nombre               VARCHAR(150) NOT NULL,
+    descripcion          TEXT,
+    orden                INTEGER      NOT NULL CHECK (orden > 0),
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ,
+    UNIQUE (id_paso, id_flujo),
+    -- el padre debe pertenecer al mismo flujo
+    FOREIGN KEY (id_padre, id_flujo) REFERENCES paso (id_paso, id_flujo),
+    CHECK (id_padre <> id_paso)
+);
+
+select * from error;
+
+CREATE TABLE error (
+    id_error             BIGSERIAL PRIMARY KEY,
+    id_paso              BIGINT       NOT NULL REFERENCES paso,
+    codigo               VARCHAR(50),
+    nombre               VARCHAR(150) NOT NULL,
+    descripcion          TEXT,
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ
+);
+
+CREATE TABLE solucion (
+    id_solucion          BIGSERIAL PRIMARY KEY,
+    id_error             BIGINT       NOT NULL REFERENCES error,
+    descripcion          TEXT         NOT NULL,
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ
+);
+
+CREATE TABLE adjunto (
+    id_adjunto           BIGSERIAL PRIMARY KEY,
+    id_paso              BIGINT       NOT NULL REFERENCES paso,
+    nombre_archivo       VARCHAR(200) NOT NULL,
+    tipo                 VARCHAR(4)   NOT NULL CHECK (tipo IN ('md', 'html')),
+    contenido            TEXT         NOT NULL,
+    activo               BOOLEAN      NOT NULL DEFAULT TRUE,
+    usuario_registro     VARCHAR(60)  NOT NULL,
+    fecha_registro       TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    usuario_modificacion VARCHAR(60),
+    fecha_modificacion   TIMESTAMPTZ
+);
