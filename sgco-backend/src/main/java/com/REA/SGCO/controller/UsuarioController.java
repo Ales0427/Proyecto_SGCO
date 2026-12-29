@@ -18,7 +18,7 @@ import com.REA.SGCO.dto.UsuarioCrearRequest;
 import com.REA.SGCO.dto.UsuarioResponse;
 import com.REA.SGCO.service.UsuarioService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
 
 @RestController
