@@ -1,3 +1,4 @@
+import SoloAdmin from '../components/SoloAdmin'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { obtenerAplicacion } from '../api/aplicaciones'
@@ -128,11 +129,11 @@ export default function FlujoDetalle() {
 
       <div className="barra-titulo">
         <h1>{flujo?.nombre ?? 'Flujo'}</h1>
-        {!formulario && flujo && (
+        <SoloAdmin>{!formulario && flujo && (
           <button className="boton" onClick={() => setFormulario({ tipo: 'general' })}>
             + Paso general
           </button>
-        )}
+        )}</SoloAdmin>
       </div>
 
       {flujo?.descripcion && <p className="descripcion">{flujo.descripcion}</p>}
@@ -162,7 +163,7 @@ export default function FlujoDetalle() {
                 <span className="insignia-orden">{paso.orden}</span>
                 {paso.nombre}
               </Link>
-              <span className="acciones">
+              <SoloAdmin><span className="acciones">
                 <button
                   className="boton boton-chico"
                   onClick={() => setFormulario({ tipo: 'hijo', padre: paso })}
@@ -178,7 +179,7 @@ export default function FlujoDetalle() {
                 <button className="boton boton-chico boton-peligro" onClick={() => eliminar(paso)}>
                   Eliminar
                 </button>
-              </span>
+              </span></SoloAdmin>
             </div>
             {paso.descripcion && <p className="descripcion">{paso.descripcion}</p>}
 
@@ -190,7 +191,7 @@ export default function FlujoDetalle() {
                       <span className="insignia-orden">{hijo.orden}</span>
                       {hijo.nombre}
                     </Link>
-                    <span className="acciones">
+                    <SoloAdmin><span className="acciones">
                       <button
                         className="boton boton-chico boton-secundario"
                         onClick={() => setFormulario({ tipo: 'editar', paso: hijo })}
@@ -203,7 +204,7 @@ export default function FlujoDetalle() {
                       >
                         Eliminar
                       </button>
-                    </span>
+                    </span></SoloAdmin>
                   </li>
                 ))}
               </ul>

@@ -1,3 +1,4 @@
+import SoloAdmin from '../components/SoloAdmin'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -63,11 +64,11 @@ export default function Aplicaciones() {
     <section>
       <div className="barra-titulo">
         <h1>Aplicaciones</h1>
-        {!creando && !editando && (
+        <SoloAdmin>{!creando && !editando && (
           <button className="boton" onClick={() => setCreando(true)}>
             + Nueva aplicación
           </button>
-        )}
+        )}</SoloAdmin>
       </div>
 
       {error && <p className="aviso aviso-error">{error}</p>}
@@ -106,12 +107,12 @@ export default function Aplicaciones() {
               <Link to={`/aplicaciones/${a.id}`} className="boton boton-chico">
                 Ver flujos
               </Link>
-              <button className="boton boton-chico boton-secundario" onClick={() => setEditando(a)}>
+              <SoloAdmin><button className="boton boton-chico boton-secundario" onClick={() => setEditando(a)}>
                 Editar
               </button>
               <button className="boton boton-chico boton-peligro" onClick={() => eliminar(a)}>
                 Eliminar
-              </button>
+              </button></SoloAdmin>
             </div>
           </li>
         ))}

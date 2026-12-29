@@ -336,3 +336,68 @@ body {
   width: 100%;
   height: 480px;
 }
+
+/* ---------- Sesión y login ---------- */
+
+.usuario-sesion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+.usuario-sesion a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.usuario-sesion a.active,
+.usuario-sesion a:hover {
+  opacity: 1;
+}
+
+.insignia-rol {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.boton-salir {
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  color: var(--color-primario);
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagina-login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.tarjeta-login {
+  width: 100%;
+  max-width: 380px;
+}
+
+.tarjeta-login h1 {
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.campo select {
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: #fff;
+}

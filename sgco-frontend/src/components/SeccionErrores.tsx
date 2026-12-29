@@ -1,3 +1,4 @@
+import SoloAdmin from './SoloAdmin'
 import { useCallback, useEffect, useState } from 'react'
 import { mensajeError } from '../api/client'
 import {
@@ -98,11 +99,11 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
     <section className="seccion">
       <div className="barra-titulo">
         <h2>Errores y soluciones</h2>
-        {!formulario && (
+        <SoloAdmin>{!formulario && (
           <button className="boton" onClick={() => setFormulario({ tipo: 'nuevoError' })}>
             + Error
           </button>
-        )}
+        )}</SoloAdmin>
       </div>
 
       {mensaje && <p className="aviso aviso-error">{mensaje}</p>}
@@ -145,7 +146,7 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
                   {e.nombre}
                 </p>
                 {e.descripcion && <p className="descripcion">{e.descripcion}</p>}
-                <div className="acciones">
+                <SoloAdmin><div className="acciones">
                   <button
                     className="boton boton-chico boton-secundario"
                     onClick={() => setFormulario({ tipo: 'editarError', error: e })}
@@ -155,7 +156,7 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
                   <button className="boton boton-chico boton-peligro" onClick={() => borrarError(e)}>
                     Eliminar error
                   </button>
-                </div>
+                </div></SoloAdmin>
               </>
             )}
 
@@ -178,7 +179,7 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
                   ) : (
                     <>
                       <p className="descripcion">{s.descripcion}</p>
-                      <div className="acciones">
+                      <SoloAdmin><div className="acciones">
                         <button
                           className="boton boton-chico boton-secundario"
                           onClick={() => setFormulario({ tipo: 'editarSolucion', solucion: s })}
@@ -191,7 +192,7 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
                         >
                           Eliminar
                         </button>
-                      </div>
+                      </div></SoloAdmin>
                     </>
                   )}
                 </li>
@@ -206,12 +207,12 @@ export default function SeccionErrores({ idPaso }: { idPaso: number }) {
                 onCancelar={() => setFormulario(null)}
               />
             ) : (
-              <button
+              <SoloAdmin><button
                 className="boton boton-chico"
                 onClick={() => setFormulario({ tipo: 'nuevaSolucion', error: e })}
               >
                 + Solución
-              </button>
+              </button></SoloAdmin>
             )}
           </li>
         ))}

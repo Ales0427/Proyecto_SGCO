@@ -104,3 +104,46 @@ export interface ErrorRequest {
 export interface SolucionRequest {
   descripcion: string
 }
+
+// ---------- Autenticación y usuarios ----------
+export type Rol = 'ADMIN' | 'CONSULTA'
+
+export interface LoginRequest {
+  correo: string
+  contrasena: string
+}
+
+export interface LoginResponse {
+  token: string
+  tipo: string
+  expiraEnMinutos: number
+  nombre: string
+  correo: string
+  rol: Rol
+}
+
+export interface CambioContrasenaRequest {
+  actual: string
+  nueva: string
+}
+
+export interface Usuario extends Auditoria {
+  id: number
+  nombre: string
+  correo: string
+  rol: Rol
+}
+
+export interface UsuarioCrearRequest {
+  nombre: string
+  correo: string
+  contrasena: string
+  rol: Rol
+}
+
+export interface UsuarioActualizarRequest {
+  nombre: string
+  correo: string
+  contrasena?: string | null
+  rol: Rol
+}

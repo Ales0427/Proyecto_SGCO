@@ -1,3 +1,4 @@
+import SoloAdmin from '../components/SoloAdmin'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { obtenerAplicacion } from '../api/aplicaciones'
@@ -81,11 +82,11 @@ export default function AplicacionDetalle() {
 
       <div className="barra-titulo">
         <h1>{aplicacion?.nombre ?? 'Aplicación'}</h1>
-        {!creando && !editando && aplicacion && (
+        <SoloAdmin>{!creando && !editando && aplicacion && (
           <button className="boton" onClick={() => setCreando(true)}>
             + Nuevo flujo
           </button>
-        )}
+        )}</SoloAdmin>
       </div>
 
       {aplicacion?.descripcion && <p className="descripcion">{aplicacion.descripcion}</p>}
@@ -133,12 +134,12 @@ export default function AplicacionDetalle() {
               <Link to={`/flujos/${f.id}`} className="boton boton-chico">
                 Ver pasos
               </Link>
-              <button className="boton boton-chico boton-secundario" onClick={() => setEditando(f)}>
+              <SoloAdmin><button className="boton boton-chico boton-secundario" onClick={() => setEditando(f)}>
                 Editar
               </button>
               <button className="boton boton-chico boton-peligro" onClick={() => eliminar(f)}>
                 Eliminar
-              </button>
+              </button></SoloAdmin>
             </div>
           </li>
         ))}

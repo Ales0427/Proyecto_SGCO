@@ -1,3 +1,4 @@
+import SoloAdmin from './SoloAdmin'
 import { useCallback, useEffect, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import {
@@ -76,7 +77,7 @@ export default function SeccionAdjuntos({ idPaso }: { idPaso: number }) {
     <section className="seccion">
       <div className="barra-titulo">
         <h2>Adjuntos</h2>
-        <label className="boton">
+        <SoloAdmin><label className="boton">
           {subiendo ? 'Subiendo…' : '+ Subir .md o .html'}
           <input
             type="file"
@@ -85,7 +86,7 @@ export default function SeccionAdjuntos({ idPaso }: { idPaso: number }) {
             disabled={subiendo}
             onChange={subir}
           />
-        </label>
+        </label></SoloAdmin>
       </div>
 
       {mensaje && <p className="aviso aviso-error">{mensaje}</p>}
@@ -105,9 +106,9 @@ export default function SeccionAdjuntos({ idPaso }: { idPaso: number }) {
               <button className="boton boton-chico" onClick={() => ver(a)}>
                 {abierto?.id === a.id ? 'Cerrar' : 'Ver'}
               </button>
-              <button className="boton boton-chico boton-peligro" onClick={() => borrar(a)}>
+              <SoloAdmin><button className="boton boton-chico boton-peligro" onClick={() => borrar(a)}>
                 Eliminar
-              </button>
+              </button></SoloAdmin>
             </span>
           </li>
         ))}
